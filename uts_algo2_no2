@@ -1,0 +1,24 @@
+import os
+os.system("cls")
+
+# fungsi berisi 2 parameter
+def hitung(a,b): # parameter a akan di isi angka dan parameter b akan diisi pangkat
+    if b == 0: # jika pangkat sudah mencapai 0 maka rekursif akan berhenti
+        return 1 # akan mengembalikan nilai 1
+    else:
+       return a * hitung(a, b -1) # fungsi akan di memanggil dirinya sendiri jaddi jika di jabarkan :
+                                  # angka^pangkat = angka * angka^pangkat 
+                                  # setiap pangakat akan di kurang 1 sampai pangkat jadi 0
+                                  # misal angka = 2
+                                  # pangkat = 3
+                                  # maka 2^3 = 2 * 2^3
+                                  # 2^2 = 2 * 2^1
+                                  # 2^1 = 2 * 2^0
+                                  # 2^0 = 1
+                                  #maka hasilnya 2 x 2 x 2 x 1 = 8
+    
+angka = int(input("Masukkan angka : ")) 
+pangkat = int(input("Masukkan pangkat : "))
+hasil = hitung(angka, pangkat)
+
+print(hasil)
