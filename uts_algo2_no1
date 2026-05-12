@@ -1,0 +1,25 @@
+import os 
+os.system("cls")
+
+def hitung(data):
+    if not data: # rekursif beerhenti ketika data habis
+      return 0
+    else:
+        return data[0] + hitung(data[1:]) # akan memanggil index[0] lalu menambahkannya ke index[1 - habis]
+
+data = []
+n = int(input("Masukkan jumlah angka : "))
+for i in range(n):
+    angka = int(input(f"Masukkan data ke {i} : "))
+    data.append(angka)
+
+hasil = hitung(data)
+print(hasil)
+
+#""" fungsi akan memanggil setiap indeks dari list data yang sudah di buat
+# lalu akan menambahkan semuanya misal :
+# kita menginputkan angka 1 2 3 4 5 maka angka tersebut akan di simpan di dalam list
+# menjadi [1,2,3,4,5]
+# karena fungsi memanggil index ke 0 lalu di tambahkan dengan list selanjutnya sampai habis 
+# jika berdasarkan contoh maka data[0] = 1 ditambah data[1] = 2 maka jadi 1+2 sampai seterusnya 
+# sampai data habis"""
